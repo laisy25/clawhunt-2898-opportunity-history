@@ -122,9 +122,17 @@ FastAPI，`python -m pytest` 116 条用例全绿。
 1. **企业变更历史工单**：`crm_change_log` 表与 `record_change(session, object_type,
    object_id, action, before, after, actor, reason=None, operation_id=None)` 签名逐字一致
    （`tests/test_change_log.py::test_signature_matches_the_shared_contract` 断言参数顺序与默认值）。
-   合入时把 `app/change_log.py` 换成上游实现、迁移里的建表段换成上游迁移，业务代码不动。
-   合入核对点：`(org_id, operation_id, object_id)` 上需有部分唯一索引（幂等重放），
-   历史按 `(created_at, id)` 可稳定排序。
+   合入步骤：
+   1. 用上游迁移替换 `migrations/versions/2898a1_*.py` 里的 `crm_change_log` 建表段，
+      保留 `(org_id, operation_id, object_id)` 部分唯一索引（幂等重放）与
+      `(org_id, object_type, object_id, created_at DESC, id DESC)` 查询索引（键集分页）；
+   2. 把 `app/change_log.py` 整体替换为上游实现，业务调用点（`opportunity_service.py`、
+      `tracked_fields.py`）不动；
+   3. 兼容性验证：`python -m pytest tests/test_change_log.py tests/test_merge.py
+      tests/test_stage_history.py` 全绿；`alembic downgrade base && alembic upgrade head`
+      可回退（`tests/test_migration.py` 覆盖）；
+   4. 若上游表没有 `field_meta` 列（本单用于 `significant`），读侧已按同一整数规则现算
+      （`tests/test_significance.py::test_reader_recomputes_when_meta_is_missing`），口径不变。
 2. **S2-IAM**：`create_app(permission_provider=...)` 传入的对象实现
    `resolve(actor, headers) -> frozenset[str]` 即可换真 IAM，路由与业务代码不改。
 3. **CRM 商机主表**：本单自带 `crm_opportunity` 仅用于闭环验证；接入正式 CRM 表时，
