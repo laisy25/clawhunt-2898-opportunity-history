@@ -1,0 +1,5 @@
+-- PostgreSQL at 127.0.0.1:55917 / database crm2898_demo
+PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit
+server_encoding=UTF8
+datcollate=C datctype=C
+timezone=Asia/Shanghai

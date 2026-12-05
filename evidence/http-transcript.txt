@@ -1,0 +1,708 @@
+CRM 商机变更历史 / 阶段历程 —— 真实 HTTP 记录
+服务: uvicorn http://127.0.0.1:55918
+数据库: PostgreSQL 127.0.0.1:55917/crm2898_demo（Alembic 迁移后的真库）
+冻结时钟起点: 2026-03-01T09:00:00+00:00
+
+### POST /api/crm/opportunities
+request body: {"name": "星海科技 2026 年度会员空间", "stage": "discovery", "win_probability": 20, "expected_first_year_amount_fen": 100000, "membership_tier": "gold", "space_type": "independent_office", "seats_needed": 12, "area_sqm": 180.5, "expected_move_in_date": "2026-06-01", "expected_close_date": "2026-05-15", "reason": "招商线索转入"}
+request headers: {"X-Actor": "tester"}
+HTTP 201  <- POST /api/crm/opportunities
+response headers: {"content-type": "application/json"}
+{
+  "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+  "org_id": "11111111-1111-1111-1111-111111111111",
+  "site_id": "22222222-2222-2222-2222-222222222222",
+  "name": "星海科技 2026 年度会员空间",
+  "owner_user_id": null,
+  "stage": "discovery",
+  "win_probability": "20.00",
+  "expected_first_year_amount_fen": 100000,
+  "membership_tier": "gold",
+  "space_type": "independent_office",
+  "seats_needed": 12,
+  "area_sqm": "180.50",
+  "expected_move_in_date": "2026-06-01",
+  "expected_close_date": "2026-05-15",
+  "lost_reason": null,
+  "closed_at": null,
+  "force_reason": null,
+  "merged_into_id": null,
+  "created_at": "2026-03-01T09:00:00Z",
+  "created_by": "tester",
+  "updated_at": "2026-03-01T09:00:00Z"
+}
+
+### PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+request body: {"stage": "proposal", "reason": "需求确认，进入方案"}
+request headers: {"X-Actor": "bob"}
+HTTP 200  <- PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+response headers: {"content-type": "application/json"}
+{
+  "opportunity": {
+    "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技 2026 年度会员空间",
+    "owner_user_id": null,
+    "stage": "proposal",
+    "win_probability": "20.00",
+    "expected_first_year_amount_fen": 100000,
+    "membership_tier": "gold",
+    "space_type": "independent_office",
+    "seats_needed": 12,
+    "area_sqm": "180.50",
+    "expected_move_in_date": "2026-06-01",
+    "expected_close_date": "2026-05-15",
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": null,
+    "created_at": "2026-03-01T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-03T09:00:00Z"
+  },
+  "change_id": "a59ad049-8007-4324-9451-736725857af2",
+  "action": "stage_change"
+}
+
+### PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+request body: {"stage": "negotiation", "reason": "方案通过，进入商务谈判"}
+request headers: {"X-Actor": "carol"}
+HTTP 200  <- PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+response headers: {"content-type": "application/json"}
+{
+  "opportunity": {
+    "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技 2026 年度会员空间",
+    "owner_user_id": null,
+    "stage": "negotiation",
+    "win_probability": "20.00",
+    "expected_first_year_amount_fen": 100000,
+    "membership_tier": "gold",
+    "space_type": "independent_office",
+    "seats_needed": 12,
+    "area_sqm": "180.50",
+    "expected_move_in_date": "2026-06-01",
+    "expected_close_date": "2026-05-15",
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": null,
+    "created_at": "2026-03-01T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-06T09:00:00Z"
+  },
+  "change_id": "ad63e2b6-8b43-4e39-98d2-3eb57d0a286a",
+  "action": "stage_change"
+}
+
+### PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+request body: {"stage": "proposal", "reason": "客户要求补充会员权益，退回方案"}
+request headers: {"X-Actor": "bob"}
+HTTP 200  <- PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+response headers: {"content-type": "application/json"}
+{
+  "opportunity": {
+    "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技 2026 年度会员空间",
+    "owner_user_id": null,
+    "stage": "proposal",
+    "win_probability": "20.00",
+    "expected_first_year_amount_fen": 100000,
+    "membership_tier": "gold",
+    "space_type": "independent_office",
+    "seats_needed": 12,
+    "area_sqm": "180.50",
+    "expected_move_in_date": "2026-06-01",
+    "expected_close_date": "2026-05-15",
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": null,
+    "created_at": "2026-03-01T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-10T09:00:00Z"
+  },
+  "change_id": "cfb3cea3-84a0-4b7c-8a8e-0c4163b406b4",
+  "action": "back"
+}
+
+### PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+request body: {"stage": "won", "reason": "签约并付款"}
+request headers: {"X-Actor": "dave"}
+HTTP 200  <- PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+response headers: {"content-type": "application/json"}
+{
+  "opportunity": {
+    "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技 2026 年度会员空间",
+    "owner_user_id": null,
+    "stage": "won",
+    "win_probability": "20.00",
+    "expected_first_year_amount_fen": 100000,
+    "membership_tier": "gold",
+    "space_type": "independent_office",
+    "seats_needed": 12,
+    "area_sqm": "180.50",
+    "expected_move_in_date": "2026-06-01",
+    "expected_close_date": "2026-05-15",
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": null,
+    "created_at": "2026-03-01T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-15T09:00:00Z"
+  },
+  "change_id": "08fab7cc-d472-4d54-8023-4c724e96ec37",
+  "action": "close"
+}
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+response headers: {"content-type": "application/json", "x-as-of": "2026-03-15T09:00:00Z"}
+[
+  {
+    "stage": "discovery",
+    "entered_at": "2026-03-01T09:00:00Z",
+    "left_at": "2026-03-03T09:00:00Z",
+    "days_in_stage": 2,
+    "changed_by": "tester",
+    "note": "招商线索转入"
+  },
+  {
+    "stage": "proposal",
+    "entered_at": "2026-03-03T09:00:00Z",
+    "left_at": "2026-03-06T09:00:00Z",
+    "days_in_stage": 3,
+    "changed_by": "bob",
+    "note": "需求确认，进入方案"
+  },
+  {
+    "stage": "negotiation",
+    "entered_at": "2026-03-06T09:00:00Z",
+    "left_at": "2026-03-10T09:00:00Z",
+    "days_in_stage": 4,
+    "changed_by": "carol",
+    "note": "方案通过，进入商务谈判"
+  },
+  {
+    "stage": "proposal",
+    "entered_at": "2026-03-10T09:00:00Z",
+    "left_at": "2026-03-15T09:00:00Z",
+    "days_in_stage": 5,
+    "changed_by": "bob",
+    "note": "客户要求补充会员权益，退回方案"
+  },
+  {
+    "stage": "won",
+    "entered_at": "2026-03-15T09:00:00Z",
+    "left_at": null,
+    "days_in_stage": 0,
+    "changed_by": "dave",
+    "note": "签约并付款"
+  }
+]
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+response headers: {"content-type": "application/json", "x-as-of": "2026-03-18T09:00:00Z"}
+[
+  {
+    "stage": "discovery",
+    "entered_at": "2026-03-01T09:00:00Z",
+    "left_at": "2026-03-03T09:00:00Z",
+    "days_in_stage": 2,
+    "changed_by": "tester",
+    "note": "招商线索转入"
+  },
+  {
+    "stage": "proposal",
+    "entered_at": "2026-03-03T09:00:00Z",
+    "left_at": "2026-03-06T09:00:00Z",
+    "days_in_stage": 3,
+    "changed_by": "bob",
+    "note": "需求确认，进入方案"
+  },
+  {
+    "stage": "negotiation",
+    "entered_at": "2026-03-06T09:00:00Z",
+    "left_at": "2026-03-10T09:00:00Z",
+    "days_in_stage": 4,
+    "changed_by": "carol",
+    "note": "方案通过，进入商务谈判"
+  },
+  {
+    "stage": "proposal",
+    "entered_at": "2026-03-10T09:00:00Z",
+    "left_at": "2026-03-15T09:00:00Z",
+    "days_in_stage": 5,
+    "changed_by": "bob",
+    "note": "客户要求补充会员权益，退回方案"
+  },
+  {
+    "stage": "won",
+    "entered_at": "2026-03-15T09:00:00Z",
+    "left_at": null,
+    "days_in_stage": 3,
+    "changed_by": "dave",
+    "note": "签约并付款"
+  }
+]
+
+### PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+request body: {"expected_first_year_amount_fen": 120000, "reason": "客户追加上限"}
+request headers: {"X-Actor": "dave"}
+HTTP 200  <- PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+response headers: {"content-type": "application/json"}
+{
+  "opportunity": {
+    "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技 2026 年度会员空间",
+    "owner_user_id": null,
+    "stage": "won",
+    "win_probability": "20.00",
+    "expected_first_year_amount_fen": 120000,
+    "membership_tier": "gold",
+    "space_type": "independent_office",
+    "seats_needed": 12,
+    "area_sqm": "180.50",
+    "expected_move_in_date": "2026-06-01",
+    "expected_close_date": "2026-05-15",
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": null,
+    "created_at": "2026-03-01T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-18T09:00:00Z"
+  },
+  "change_id": "8e63263a-6e2e-4a5b-a1ad-c06042067efb",
+  "action": "update"
+}
+
+### PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+request body: {"expected_first_year_amount_fen": 119999, "reason": "汇率取整"}
+request headers: {"X-Actor": "dave"}
+HTTP 200  <- PATCH /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c
+response headers: {"content-type": "application/json"}
+{
+  "opportunity": {
+    "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技 2026 年度会员空间",
+    "owner_user_id": null,
+    "stage": "won",
+    "win_probability": "20.00",
+    "expected_first_year_amount_fen": 119999,
+    "membership_tier": "gold",
+    "space_type": "independent_office",
+    "seats_needed": 12,
+    "area_sqm": "180.50",
+    "expected_move_in_date": "2026-06-01",
+    "expected_close_date": "2026-05-15",
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": null,
+    "created_at": "2026-03-01T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-18T09:00:00Z"
+  },
+  "change_id": "68ebd8da-6988-4421-93bc-952908d44f22",
+  "action": "update"
+}
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=3
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=3
+response headers: {"content-type": "application/json"}
+{
+  "items": [
+    {
+      "id": "68ebd8da-6988-4421-93bc-952908d44f22",
+      "action": "update",
+      "actor": "dave",
+      "reason": "汇率取整",
+      "operation_id": null,
+      "created_at": "2026-03-18T09:00:00.000001Z",
+      "before": {
+        "expected_first_year_amount_fen": 120000
+      },
+      "after": {
+        "expected_first_year_amount_fen": 119999
+      },
+      "changes": {
+        "expected_first_year_amount_fen": {
+          "before": 120000,
+          "after": 119999,
+          "significant": false,
+          "delta_fen": -1
+        }
+      }
+    },
+    {
+      "id": "8e63263a-6e2e-4a5b-a1ad-c06042067efb",
+      "action": "update",
+      "actor": "dave",
+      "reason": "客户追加上限",
+      "operation_id": null,
+      "created_at": "2026-03-18T09:00:00Z",
+      "before": {
+        "expected_first_year_amount_fen": 100000
+      },
+      "after": {
+        "expected_first_year_amount_fen": 120000
+      },
+      "changes": {
+        "expected_first_year_amount_fen": {
+          "before": 100000,
+          "after": 120000,
+          "significant": true,
+          "delta_fen": 20000
+        }
+      }
+    },
+    {
+      "id": "08fab7cc-d472-4d54-8023-4c724e96ec37",
+      "action": "close",
+      "actor": "dave",
+      "reason": "签约并付款",
+      "operation_id": null,
+      "created_at": "2026-03-15T09:00:00Z",
+      "before": {
+        "stage": "proposal"
+      },
+      "after": {
+        "stage": "won"
+      },
+      "changes": {
+        "stage": {
+          "before": "proposal",
+          "after": "won"
+        }
+      }
+    }
+  ],
+  "limit": 3,
+  "has_more": true,
+  "next_cursor": "eyJ0IjoiMjAyNi0wMy0xNVQwOTowMDowMFoiLCJpIjoiMDhmYWI3Y2MtZDQ3Mi00ZDU0LTgwMjMtNGM3MjRlOTZlYzM3In0"
+}
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=3&cursor=eyJ0IjoiMjAyNi0wMy0xNVQwOTowMDowMFoiLCJpIjoiMDhmYWI3Y2MtZDQ3Mi00ZDU0LTgwMjMtNGM3MjRlOTZlYzM3In0
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=3&cursor=eyJ0IjoiMjAyNi0wMy0xNVQwOTowMDowMFoiLCJpIjoiMDhmYWI3Y2MtZDQ3Mi00ZDU0LTgwMjMtNGM3MjRlOTZlYzM3In0
+response headers: {"content-type": "application/json"}
+{
+  "items": [
+    {
+      "id": "cfb3cea3-84a0-4b7c-8a8e-0c4163b406b4",
+      "action": "back",
+      "actor": "bob",
+      "reason": "客户要求补充会员权益，退回方案",
+      "operation_id": null,
+      "created_at": "2026-03-10T09:00:00Z",
+      "before": {
+        "stage": "negotiation"
+      },
+      "after": {
+        "stage": "proposal"
+      },
+      "changes": {
+        "stage": {
+          "before": "negotiation",
+          "after": "proposal"
+        }
+      }
+    },
+    {
+      "id": "ad63e2b6-8b43-4e39-98d2-3eb57d0a286a",
+      "action": "stage_change",
+      "actor": "carol",
+      "reason": "方案通过，进入商务谈判",
+      "operation_id": null,
+      "created_at": "2026-03-06T09:00:00Z",
+      "before": {
+        "stage": "proposal"
+      },
+      "after": {
+        "stage": "negotiation"
+      },
+      "changes": {
+        "stage": {
+          "before": "proposal",
+          "after": "negotiation"
+        }
+      }
+    },
+    {
+      "id": "a59ad049-8007-4324-9451-736725857af2",
+      "action": "stage_change",
+      "actor": "bob",
+      "reason": "需求确认，进入方案",
+      "operation_id": null,
+      "created_at": "2026-03-03T09:00:00Z",
+      "before": {
+        "stage": "discovery"
+      },
+      "after": {
+        "stage": "proposal"
+      },
+      "changes": {
+        "stage": {
+          "before": "discovery",
+          "after": "proposal"
+        }
+      }
+    }
+  ],
+  "limit": 3,
+  "has_more": true,
+  "next_cursor": "eyJ0IjoiMjAyNi0wMy0wM1QwOTowMDowMFoiLCJpIjoiYTU5YWQwNDktODAwNy00MzI0LTk0NTEtNzM2NzI1ODU3YWYyIn0"
+}
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=101
+request headers: {"X-Actor": "tester"}
+HTTP 422  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=101
+response headers: {"content-type": "application/json"}
+{
+  "detail": {
+    "code": "limit_too_large",
+    "message": "limit 不能超过 100",
+    "limit": 101
+  }
+}
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history
+request headers: {"X-Actor": "guest", "X-Actor-Permissions": "crm.other"}
+HTTP 403  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history
+response headers: {"content-type": "application/json"}
+{
+  "detail": {
+    "code": "permission_denied",
+    "message": "缺少权限码",
+    "permission": "crm.opportunity.read",
+    "actor": "guest"
+  }
+}
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+request headers: {"X-Org-Id": "33333333-3333-3333-3333-333333333333", "X-Actor": "tester"}
+HTTP 404  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+response headers: {"content-type": "application/json"}
+{
+  "detail": {
+    "code": "opportunity_not_found",
+    "message": "商机不存在",
+    "opportunity_id": "dc5e027e-8c5f-4b06-9573-64f08623319c"
+  }
+}
+
+### POST /api/crm/opportunities
+request body: {"name": "星海科技（重复录入）", "stage": "proposal", "expected_first_year_amount_fen": 50000}
+request headers: {"X-Actor": "tester"}
+HTTP 201  <- POST /api/crm/opportunities
+response headers: {"content-type": "application/json"}
+{
+  "id": "0a252ede-254b-4db0-a586-a1931acb8602",
+  "org_id": "11111111-1111-1111-1111-111111111111",
+  "site_id": "22222222-2222-2222-2222-222222222222",
+  "name": "星海科技（重复录入）",
+  "owner_user_id": null,
+  "stage": "proposal",
+  "win_probability": null,
+  "expected_first_year_amount_fen": 50000,
+  "membership_tier": null,
+  "space_type": null,
+  "seats_needed": null,
+  "area_sqm": null,
+  "expected_move_in_date": null,
+  "expected_close_date": null,
+  "lost_reason": null,
+  "closed_at": null,
+  "force_reason": null,
+  "merged_into_id": null,
+  "created_at": "2026-03-18T09:00:00Z",
+  "created_by": "tester",
+  "updated_at": "2026-03-18T09:00:00Z"
+}
+
+### POST /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/merge
+request body: {"merged_opportunity_id": "0a252ede-254b-4db0-a586-a1931acb8602", "reason": "同一客户重复录入"}
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- POST /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/merge
+response headers: {"content-type": "application/json"}
+{
+  "primary": {
+    "id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技 2026 年度会员空间",
+    "owner_user_id": null,
+    "stage": "won",
+    "win_probability": "20.00",
+    "expected_first_year_amount_fen": 119999,
+    "membership_tier": "gold",
+    "space_type": "independent_office",
+    "seats_needed": 12,
+    "area_sqm": "180.50",
+    "expected_move_in_date": "2026-06-01",
+    "expected_close_date": "2026-05-15",
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": null,
+    "created_at": "2026-03-01T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-18T09:00:00Z"
+  },
+  "merged": {
+    "id": "0a252ede-254b-4db0-a586-a1931acb8602",
+    "org_id": "11111111-1111-1111-1111-111111111111",
+    "site_id": "22222222-2222-2222-2222-222222222222",
+    "name": "星海科技（重复录入）",
+    "owner_user_id": null,
+    "stage": "proposal",
+    "win_probability": null,
+    "expected_first_year_amount_fen": 50000,
+    "membership_tier": null,
+    "space_type": null,
+    "seats_needed": null,
+    "area_sqm": null,
+    "expected_move_in_date": null,
+    "expected_close_date": null,
+    "lost_reason": null,
+    "closed_at": null,
+    "force_reason": null,
+    "merged_into_id": "dc5e027e-8c5f-4b06-9573-64f08623319c",
+    "created_at": "2026-03-18T09:00:00Z",
+    "created_by": "tester",
+    "updated_at": "2026-03-18T09:00:00Z"
+  },
+  "operation_id": "e5c18f6f-fc9b-4a17-ae97-1604e3c2baba",
+  "primary_change_id": "51c5540c-8b22-4bfb-8e26-d7dc32d5ca02",
+  "merged_change_id": "893df6c3-bbf4-4ecd-8deb-0e44ae52e0f7"
+}
+
+### GET /api/crm/opportunities/0a252ede-254b-4db0-a586-a1931acb8602/history?limit=1
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- GET /api/crm/opportunities/0a252ede-254b-4db0-a586-a1931acb8602/history?limit=1
+response headers: {"content-type": "application/json"}
+{
+  "items": [
+    {
+      "id": "893df6c3-bbf4-4ecd-8deb-0e44ae52e0f7",
+      "action": "merge_into",
+      "actor": "tester",
+      "reason": "同一客户重复录入",
+      "operation_id": "e5c18f6f-fc9b-4a17-ae97-1604e3c2baba",
+      "created_at": "2026-03-18T09:00:00.000001Z",
+      "before": null,
+      "after": {
+        "merged_into_id": "dc5e027e-8c5f-4b06-9573-64f08623319c"
+      },
+      "changes": {
+        "merged_into_id": {
+          "before": null,
+          "after": "dc5e027e-8c5f-4b06-9573-64f08623319c"
+        }
+      }
+    }
+  ],
+  "limit": 1,
+  "has_more": true,
+  "next_cursor": "eyJ0IjoiMjAyNi0wMy0xOFQwOTowMDowMC4wMDAwMDFaIiwiaSI6Ijg5M2RmNmMzLWJiZjQtNGVjZC04ZGViLTBlNDRhZTUyZTBmNyJ9"
+}
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=1
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/history?limit=1
+response headers: {"content-type": "application/json"}
+{
+  "items": [
+    {
+      "id": "51c5540c-8b22-4bfb-8e26-d7dc32d5ca02",
+      "action": "merge_in",
+      "actor": "tester",
+      "reason": "同一客户重复录入",
+      "operation_id": "e5c18f6f-fc9b-4a17-ae97-1604e3c2baba",
+      "created_at": "2026-03-18T09:00:00.000002Z",
+      "before": null,
+      "after": {
+        "merged_opportunity_id": "0a252ede-254b-4db0-a586-a1931acb8602"
+      },
+      "changes": {
+        "merged_opportunity_id": {
+          "before": null,
+          "after": "0a252ede-254b-4db0-a586-a1931acb8602"
+        }
+      }
+    }
+  ],
+  "limit": 1,
+  "has_more": true,
+  "next_cursor": "eyJ0IjoiMjAyNi0wMy0xOFQwOTowMDowMC4wMDAwMDJaIiwiaSI6IjUxYzU1NDBjLThiMjItNGJmYi04ZTI2LWQ3ZGMzMmQ1Y2EwMiJ9"
+}
+
+合并 operation_id（两条历史共用）: e5c18f6f-fc9b-4a17-ae97-1604e3c2baba
+
+### GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+request headers: {"X-Actor": "tester"}
+HTTP 200  <- GET /api/crm/opportunities/dc5e027e-8c5f-4b06-9573-64f08623319c/stage-history
+response headers: {"content-type": "application/json", "x-as-of": "2026-03-18T09:00:00Z"}
+[
+  {
+    "stage": "discovery",
+    "entered_at": "2026-03-01T09:00:00Z",
+    "left_at": "2026-03-03T09:00:00Z",
+    "days_in_stage": 2,
+    "changed_by": "tester",
+    "note": "招商线索转入"
+  },
+  {
+    "stage": "proposal",
+    "entered_at": "2026-03-03T09:00:00Z",
+    "left_at": "2026-03-06T09:00:00Z",
+    "days_in_stage": 3,
+    "changed_by": "bob",
+    "note": "需求确认，进入方案"
+  },
+  {
+    "stage": "negotiation",
+    "entered_at": "2026-03-06T09:00:00Z",
+    "left_at": "2026-03-10T09:00:00Z",
+    "days_in_stage": 4,
+    "changed_by": "carol",
+    "note": "方案通过，进入商务谈判"
+  },
+  {
+    "stage": "proposal",
+    "entered_at": "2026-03-10T09:00:00Z",
+    "left_at": "2026-03-15T09:00:00Z",
+    "days_in_stage": 5,
+    "changed_by": "bob",
+    "note": "客户要求补充会员权益，退回方案"
+  },
+  {
+    "stage": "won",
+    "entered_at": "2026-03-15T09:00:00Z",
+    "left_at": null,
+    "days_in_stage": 3,
+    "changed_by": "dave",
+    "note": "签约并付款"
+  }
+]
+
+阶段数: 5
+阶段顺序: discovery -> proposal -> negotiation -> proposal -> won
